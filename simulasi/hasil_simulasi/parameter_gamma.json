@@ -1,0 +1,9 @@
+{
+    "nama_distribusi": "Gamma",
+    "shape": 0.9962745089612641,
+    "loc": 1121.8738999999998,
+    "scale": 12194.788681691201,
+    "rata_rata_historis": 13279.121486655948,
+    "standar_deviasi_historis": 12110.359656344175,
+    "jumlah_data_training": 1337
+}

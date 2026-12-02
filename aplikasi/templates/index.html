@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monte Carlo Insurance Risk Simulator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --background: #f4f7fb;
+            --surface: #ffffff;
+            --text: #172033;
+            --muted: #718096;
+            --border: #e7edf5;
+            --green: #059669;
+            --red: #dc2626;
+            --purple: #7c3aed;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: #eaf1ff;
+            color: var(--primary);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #d1fae5;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 43px 0 30px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: #eaf1ff;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(25px, 4vw, 36px);
+            line-height: 1.3;
+            font-weight: 800;
+            max-width: 750px;
+        }
+
+        .hero h2 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            color: var(--muted);
+            max-width: 680px;
+            line-height: 1.8;
+            margin-top: 13px;
+            font-size: 14px;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(20, 40, 80, 0.025);
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
+
+        .form-card {
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: #fbfcfe;
+            transition: 0.2s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+        }
+
+        .input-help {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        .submit-button {
+            display: block;
+            width: 100%;
+            margin-top: 23px;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* ERROR */
+
+        .error-box {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 14px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        /* RESULT */
+
+        .result-section {
+            margin-top: 32px;
+        }
+
+        .result-heading {
+            margin-bottom: 18px;
+        }
+
+        .result-heading h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .result-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 19px;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .summary-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            margin-top: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-note {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        /* METHOD CARDS */
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .method-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 23px;
+        }
+
+        .method-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .method-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .method-tag {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #eaf1ff;
+            color: var(--primary);
+        }
+
+        .bootstrap-tag {
+            background: #f3eaff;
+            color: var(--purple);
+        }
+
+        .probability {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 39px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .gamma-color {
+            color: var(--primary);
+        }
+
+        .bootstrap-color {
+            color: var(--purple);
+        }
+
+        .probability-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .detail-list {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12px;
+            padding: 8px 0;
+        }
+
+        .detail-row span:first-child {
+            color: var(--muted);
+        }
+
+        .detail-row span:last-child {
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* GRAPH */
+
+        .chart-card {
+            margin-bottom: 22px;
+        }
+
+        .chart-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        /* CONCLUSION */
+
+        .conclusion {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .conclusion h4 {
+            color: #1d4ed8;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .conclusion p {
+            color: #334155;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .disclaimer {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 15px;
+            color: #92400e;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            margin-top: 45px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status {
+                font-size: 10px;
+                padding: 7px 9px;
+            }
+
+            .brand h1 {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding-top: 30px;
+            }
+
+            .card {
+                padding: 19px;
+            }
+
+            .summary-card {
+                padding: 14px;
+            }
+
+            .summary-value {
+                font-size: 17px;
+            }
+
+            .probability {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <div class="brand">
+                <div class="brand-icon">M</div>
+
+                <div>
+                    <h1>Monte Carlo Simulator</h1>
+                    <p>Insurance Claims Risk Analysis</p>
+                </div>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                Simulation Ready
+            </div>
+
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-label">
+                MONTE CARLO SIMULATION · TA-03
+            </div>
+
+            <h2>
+                Analisis Risiko Klaim Asuransi
+                Menggunakan <span>Monte Carlo</span>
+            </h2>
+
+            <p class="hero-description">
+                Aplikasi simulasi untuk memperkirakan probabilitas
+                total klaim asuransi melebihi batas anggaran perusahaan
+                menggunakan pendekatan distribusi Gamma dan Bootstrap.
+            </p>
+
+        </section>
+
+
+        <!-- FORM INPUT -->
+
+        <section class="card form-card">
+
+            <h3 class="section-title">Konfigurasi Simulasi</h3>
+
+            <p class="section-description">
+                Masukkan parameter simulasi untuk melakukan estimasi
+                risiko total klaim asuransi.
+            </p>
+
+            {% if error %}
+                <div class="error-box" style="margin-top: 20px;">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="/">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="jumlah_pasien">
+                            Jumlah Pasien
+                        </label>
+
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="jumlah_pasien"
+                                name="jumlah_pasien"
+                                min="1"
+                                max="1000"
+                                value="{{ nilai_pasien }}"
+                                required
+                            >
+                        </div>
+
+                        <p class="input-help">
+                            Jumlah pasien dalam setiap skenario.
+                        </p>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="anggaran">
+                            Batas Anggaran (USD)
+                        </label>
+
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="anggaran"
+                                name="anggaran"
+                                min="1"
+                                step="any"
+                                value="{{ nilai_anggaran }}"
+                                required
+                            >
+                        </div>
+
+                        <p class="input-help">
+                            Batas maksimum anggaran klaim.
+                        </p>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="jumlah_simulasi">
+                            Jumlah Skenario Simulasi
+                        </label>
+
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="jumlah_simulasi"
+                                name="jumlah_simulasi"
+                                min="100"
+                                max="100000"
+                                value="{{ nilai_simulasi }}"
+                                required
+                            >
+                        </div>
+
+                        <p class="input-help">
+                            Minimal 100 dan maksimal 100.000 skenario.
+                        </p>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Jalankan Simulasi Monte Carlo
+                </button>
+
+            </form>
+
+        </section>
+
+
+        {% if hasil %}
+
+        <!-- HASIL SIMULASI -->
+
+        <section class="result-section">
+
+            <div class="result-heading">
+                <h3>Hasil Simulasi</h3>
+
+                <p>
+                    Hasil analisis berdasarkan konfigurasi yang telah dimasukkan.
+                </p>
+            </div>
+
+
+            <!-- RINGKASAN -->
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <p class="summary-label">Jumlah Pasien</p>
+
+                    <div class="summary-value">
+                        {{ "{:,}".format(hasil.jumlah_pasien) }}
+                    </div>
+
+                    <p class="summary-note">
+                        Pasien per skenario
+                    </p>
+                </div>
+
+
+                <div class="summary-card">
+                    <p class="summary-label">Total Skenario</p>
+
+                    <div class="summary-value">
+                        {{ "{:,}".format(hasil.jumlah_simulasi) }}
+                    </div>
+
+                    <p class="summary-note">
+                        Simulasi Monte Carlo
+                    </p>
+                </div>
+
+
+                <div class="summary-card">
+                    <p class="summary-label">Batas Anggaran</p>
+
+                    <div class="summary-value">
+                        ${{ "{:,.0f}".format(hasil.anggaran) }}
+                    </div>
+
+                    <p class="summary-note">
+                        Anggaran perusahaan
+                    </p>
+                </div>
+
+
+                <div class="summary-card">
+                    <p class="summary-label">Metode Probabilitas Tertinggi</p>
+
+                    <div class="summary-value" style="font-size: 18px;">
+                        {{ hasil.metode_tertinggi }}
+                    </div>
+
+                    <p class="summary-note">
+                        Berdasarkan hasil simulasi
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- PERBANDINGAN METODE -->
+
+            <div class="method-grid">
+
+                <!-- GAMMA -->
+
+                <div class="method-card">
+
+                    <div class="method-top">
+                        <h4 class="method-name">Distribusi Gamma</h4>
+
+                        <span class="method-tag">
+                            Parametric
+                        </span>
+                    </div>
+
+                    <div class="probability gamma-color">
+                        {{ "%.2f"|format(hasil.gamma.probabilitas) }}%
+                    </div>
+
+                    <p class="probability-description">
+                        Probabilitas total klaim melebihi batas anggaran
+                        berdasarkan distribusi Gamma.
+                    </p>
+
+                    <div class="detail-list">
+
+                        <div class="detail-row">
+                            <span>Rata-rata klaim</span>
+
+                            <span>
+                                ${{ "{:,.2f}".format(hasil.gamma.rata_rata) }}
+                            </span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Median klaim</span>
+
+                            <span>
+                                ${{ "{:,.2f}".format(hasil.gamma.median) }}
+                            </span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Standar deviasi</span>
+
+                            <span>
+                                ${{ "{:,.2f}".format(hasil.gamma.standar_deviasi) }}
+                            </span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Skenario melebihi anggaran</span>
+
+                            <span>
+                                {{ "{:,}".format(hasil.gamma.jumlah_melebihi) }}
+                            </span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Interval kepercayaan bawah</span>
+
+                            <span>
+                                {{ "%.2f"|format(hasil.gamma.ci_bawah) }}%
+                            </span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Interval kepercayaan atas</span>
+
+                            <span>
+                                {{ "%.2f"|format(hasil.gamma.ci_atas) }}%
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOOTSTRAP -->
+
+                <div class="method-card">
+
+                    <div class="method-top">
+                        <h4 class="method-name">Bootstrap</h4>
+
+                        <span class="method-tag bootstrap-tag">
+                            Non-parametric
+                        </span>
+                    </div>
+
+                    <div class="probability bootstrap-color">
+                        {{ "%.2f"|format(hasil.bootstrap.probabilitas) }}%
+                    </div>
+
+                    <p class="probability-description">
+                        Probabilitas total klaim melebihi batas anggaran
+                        berdasarkan pengambilan sampel ulang data historis.
+                    </p>
+
+                    <div class="detail-list">
+
+                        <div class="detail-row">
+                            <span>Rata-rata klaim</span>
+
+                            <span>
+                                ${{ "{:,.2f}".format(hasil.bootstrap.rata_rata) }}
+                            </span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Median klaim</span>
+
+                            <span>
+                                ${{ "{:,.2f}".format(hasil.bootstrap.median) }}
+                            </span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Standar deviasi</span>
+
+                            <span>
+                                ${{ "{:,.2f}".format(hasil.bootstrap.standar_deviasi) }}
+                            </span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Skenario melebihi anggaran</span>
+
+                            <span>
+                                {{ "{:,}".format(hasil.bootstrap.jumlah_melebihi) }}
+                            </span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Interval kepercayaan bawah</span>
+
+                            <span>
+                                {{ "%.2f"|format(hasil.bootstrap.ci_bawah) }}%
+                            </span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Interval kepercayaan atas</span>
+
+                            <span>
+                                {{ "%.2f"|format(hasil.bootstrap.ci_atas) }}%
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GRAFIK -->
+
+            <div class="card chart-card">
+
+                <h3 class="section-title">
+                    Visualisasi Distribusi Total Klaim
+                </h3>
+
+                <p class="section-description">
+                    Perbandingan distribusi total klaim dari kedua metode
+                    dan posisi batas anggaran perusahaan.
+                </p>
+
+                <img
+                    class="chart-image"
+                    src="data:image/png;base64,{{ grafik }}"
+                    alt="Grafik hasil simulasi Monte Carlo"
+                >
+
+            </div>
+
+
+            <!-- KESIMPULAN -->
+
+            <div class="conclusion">
+
+                <h4>Interpretasi Hasil Simulasi</h4>
+
+                <p>
+                    Berdasarkan {{ "{:,}".format(hasil.jumlah_simulasi) }}
+                    skenario simulasi dengan
+                    {{ "{:,}".format(hasil.jumlah_pasien) }} pasien
+                    dan batas anggaran sebesar
+                    ${{ "{:,.2f}".format(hasil.anggaran) }},
+                    metode Gamma menghasilkan probabilitas kelebihan
+                    anggaran sebesar
+                    <strong>{{ "%.2f"|format(hasil.gamma.probabilitas) }}%</strong>,
+                    sedangkan metode Bootstrap menghasilkan probabilitas
+                    sebesar
+                    <strong>{{ "%.2f"|format(hasil.bootstrap.probabilitas) }}%</strong>.
+                </p>
+
+                <br>
+
+                <p>
+                    Berdasarkan hasil tersebut, metode
+                    <strong>{{ hasil.metode_tertinggi }}</strong>
+                    menghasilkan estimasi probabilitas kelebihan anggaran
+                    yang lebih tinggi atau sama dengan metode lainnya.
+                    Hasil ini dapat digunakan sebagai salah satu bahan
+                    pertimbangan dalam analisis risiko klaim asuransi.
+                </p>
+
+            </div>
+
+
+            <!-- DISCLAIMER -->
+
+            <div class="disclaimer">
+                <strong>Catatan:</strong>
+                Hasil simulasi merupakan estimasi berdasarkan distribusi
+                klaim historis yang tersedia. Simulasi ini mengasumsikan
+                sampel pasien berasal dari distribusi yang sama dan
+                independen. Hasil bukan merupakan jaminan atau prediksi
+                pasti atas klaim perusahaan di masa mendatang.
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <div>
+                <p class="footer-title">
+                    Monte Carlo Insurance Risk Simulator
+                </p>
+
+                <p>
+                    TA-03 Data-Driven Monte Carlo Simulation
+                </p>
+            </div>
+
+            <div>
+                <p>
+                    Developed for Academic Research
+                </p>
+
+                <p>
+                    Python · Flask · NumPy · SciPy · Pandas
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

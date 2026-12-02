@@ -1,0 +1,24 @@
+{
+    "jumlah_pasien": 100,
+    "jumlah_simulasi": 10000,
+    "anggaran_usd": 1500000.0,
+    "random_seed": 42,
+    "metode": [
+        "Gamma",
+        "Bootstrap"
+    ],
+    "hasil": {
+        "gamma": {
+            "skenario_melebihi": 815,
+            "probabilitas_melebihi_persen": 8.15,
+            "ci_95_bawah_persen": 7.6137510242109405,
+            "ci_95_atas_persen": 8.68624897578906
+        },
+        "bootstrap": {
+            "skenario_melebihi": 825,
+            "probabilitas_melebihi_persen": 8.25,
+            "ci_95_bawah_persen": 7.710764964408918,
+            "ci_95_atas_persen": 8.789235035591082
+        }
+    }
+}
